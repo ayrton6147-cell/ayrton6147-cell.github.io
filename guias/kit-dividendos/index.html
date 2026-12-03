@@ -68,7 +68,7 @@ td:first-child{font-weight:700}
 <label for="e1">Empresa 1 (R$ no mês)</label><input id="e1" inputmode="decimal" value="850">
 <label for="e2">Empresa 2 (R$ no mês)</label><input id="e2" inputmode="decimal" value="420">
 <label for="e3">Empresa 3 (R$ no mês)</label><input id="e3" inputmode="decimal" value="310">
-<label for="e4">Empresa 4 (R$ no mês)</label><input id="e4" inputmode="decimal" value="">
+<label for="e4">Empresa 4 (R$ no mês)</label><input id="e4" inputmode="decimal" value="150">
 <div class="res" id="res" aria-live="polite"></div>
 <p class="dica">Valores de exemplo: troca pelos teus. Simulação educativa: não aplica as exceções para lucros de resultados até 2025, com distribuição aprovada até 31/12/2025 e pagos nos termos aprovados. Se a mesma empresa paga mais de uma vez no mês, soma tudo na mesma linha.</p>
 </div>
@@ -98,7 +98,7 @@ td:first-child{font-weight:700}
 <script>
 (function(){
   var ids=["e1","e2","e3","e4"], lim=50000;
-  function num(v){v=(v||"").replace(/\s|R\$/g,"");if(v.indexOf(",")>-1){v=v.replace(/\./g,"").replace(",",".");}var n=parseFloat(v);return isNaN(n)||n<0?0:n;}
+  function num(v){v=(v||"").replace(/\s|R\$/g,"");if(v.indexOf(",")>-1){v=v.replace(/\./g,"").replace(",",".");}else if(/^\d{1,3}(\.\d{3})+$/.test(v)){v=v.replace(/\./g,"");}var n=parseFloat(v);return isNaN(n)||n<0?0:n;}
   function brl(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
   function calc(){
     var tot=0,ret=0,acima=0;
